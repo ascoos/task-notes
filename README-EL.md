@@ -73,4 +73,4 @@ task-notes/
 
 ## 📄 Άδεια Χρήσης
 
-Διατίθεται υπό την άδεια **[AGL-F (Ascoos General License - Free Use)](https://github.com/ascoos/task-notes/blob/LICENSE-EL.md)** — Δημιουργήθηκε από τον **Χρήστο Δρογίδη** · **AlexSoft Software**.
+Διατίθεται υπό την άδεια **[AGL-F (Ascoos General License - Free Use)](https://github.com/ascoos/task-notes/blob/main/LICENSE-EL.md)** — Δημιουργήθηκε από τον **Χρήστο Δρογίδη** · **AlexSoft Software**.

@@ -61,8 +61,8 @@ No Node.js, npm, Composer, or terminal/CLI commands are required.
 
 ## 🔗 ASCOOS Ecosystem Links
 
-- **JML (JSON-Inspired Markup Language)**: [https://ascoos.com](https://ascoos.com)
-- **Ascoos JML Renderer (Firefox Add-on)**: [Mozilla Add-ons](https://mozilla.org). 
+- **JML (JSON-Inspired Markup Language)**: [https://jml.ascoos.com](https://jml.ascoos.com)
+- **Ascoos JML Renderer (Firefox Add-on)**: [Mozilla Add-ons](https://addons.mozilla.org/el/firefox/addon/ascoos-jml-renderer/).
     - For **`Chrome`**/**`Edge`** see [JML Browser Extensions](https://github.com/ascoos/jml/tree/main/browser_extensions/build)
 - **jAscoos JavaScript Framework**: [https://ja.ascoos.com](https://ja.ascoos.com)
 - **BootLib CSS Framework**: [https://bootlib.ascoos.com](https://bootlib.ascoos.com)
@@ -71,4 +71,4 @@ No Node.js, npm, Composer, or terminal/CLI commands are required.
 
 ## 📄 License
 
-Released under the **[AGL-F (Ascoos General License - Free Use)](https://github.com/ascoos/task-notes/blob/LICENSE.md)** — Created by **Christos Drogidis** · **AlexSoft Software**.
+Released under the **[AGL-F (Ascoos General License - Free Use)](https://github.com/ascoos/task-notes/blob/main/LICENSE.md)** — Created by **Christos Drogidis** · **AlexSoft Software**.
