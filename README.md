@@ -11,7 +11,7 @@
 
 ---
 
-## ✨ Key Features
+## Key Features
 
 - **Inline JML Architecture (`<jml>...</jml>`)**: Clean, boilerplate-free UI markup rendered client-side via the *Ascoos JML Renderer* extension, paired with native `<head>` asset loading to prevent CORS restrictions.
 - **BootLib UI & Modals**: Responsive grid cards, progress bars (`pbw*`), tables, notifications (`bl-ui-notify-*`), and modal dialogs (`bl-modal`) with minimal custom CSS.
@@ -25,11 +25,12 @@
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 task-notes/
-├── index.html          # HTML5 shell with inline <jml> UI & modal markup
+├── index.html          # Standard HTML5 entry point (mobile & extension-free friendly)
+├── index.jml           # Native JML entry point (rendered via Ascoos JML Renderer)
 ├── api.php             # Pure PHP 5.6 - 8.6 REST API & JSON storage handler
 ├── data/
 │   └── notes.json      # Auto-generated persistent JSON history
@@ -38,28 +39,29 @@ task-notes/
 │   │   └── theme.css   # Custom styling layer on top of BootLib
 │   └── js/
 │       └── app.js      # Application logic powered by jAscoos
+├── LICENSE.md          # License (English)
+├── LICENSE-EL.md       # License (Greek)
 ├── README.md           # English documentation
 └── README-EL.md        # Greek documentation
 ```
 
 ---
 
-## 🚀 Quick Start (Web Server Setup)
+## Quick Start (Web Server Setup)
 
 No Node.js, npm, Composer, or terminal/CLI commands are required.
 
-1. **Install the JML Renderer Extension**:
-   Install **[Ascoos JML Renderer](https://addons.mozilla.org/el/firefox/addon/ascoos-jml-renderer/)** in **Mozilla Firefox**.
-2. **Deploy to Your Web Server**:
+1. **Deploy to Your Web Server**:
    Download or clone `ascoos/task-notes` and place the folder inside your web server's document root (e.g., `htdocs`, `www`, or `public_html` on Apache, Nginx, LiteSpeed, [**AWES**](https://sourceforge.net/projects/ascoos-web-extended-studio/), XAMPP, WAMP, or Laragon).
-3. **Ensure Write Permissions**:
+2. **Ensure Write Permissions**:
    Make sure PHP has write permissions in the project directory so it can automatically create `data/notes.json`.
-4. **Open in Firefox**:
-   Navigate to `http://localhost/task-notes/` (or your host URL) in Firefox.
+3. **Choose Your Entry Point**:
+   - **Standard HTML5 (Any Browser / Mobile)**: Open `http://localhost/task-notes/index.html` directly in any desktop or mobile browser.
+   - **Native JML (`index.jml`)**: Install **[Ascoos JML Renderer](https://addons.mozilla.org/el/firefox/addon/ascoos-jml-renderer/)** on Firefox (or the [Chrome/Edge build](https://github.com/ascoos/jml/tree/main/browser_extensions/build)) and open `http://localhost/task-notes/index.jml`.
 
 ---
 
-## 🔗 ASCOOS Ecosystem Links
+## ASCOOS Ecosystem Links
 
 - **JML (JSON-Inspired Markup Language)**: [https://jml.ascoos.com](https://jml.ascoos.com)
 - **Ascoos JML Renderer (Firefox Add-on)**: [Mozilla Add-ons](https://addons.mozilla.org/el/firefox/addon/ascoos-jml-renderer/).
@@ -69,6 +71,6 @@ No Node.js, npm, Composer, or terminal/CLI commands are required.
 
 ---
 
-## 📄 License
+## License
 
 Released under the **[AGL-F (Ascoos General License - Free Use)](https://github.com/ascoos/task-notes/blob/main/LICENSE.md)** — Created by **Christos Drogidis** · **AlexSoft Software**.

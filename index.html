@@ -10,219 +10,114 @@
     <script src="https://cdn.ascoos.com/ja/ja.min.js"></script>
 </head>
 <body class="bl-bgc-dusty-white">
-<jml>
-    header:class('bl-h-header-basic-1') {
-      div:class('logo') {
-        `ASCOOS Task Notes`
-      }
-      nav {
-        a:href('https://jml.ascoos.com'),target('_blank') {`JML`}
-        a:href('https://bootlib.ascoos.com'),target('_blank') {`BootLib`}
-        a:href('https://ja.ascoos.com'),target('_blank') {`jAscoos`}
-        button:id('btn-copy-report'),class('bl-btn bl-btn-info bl-btn-sm') {`Copy Notes JSON`}
-      }
-    }
-    main:class('bl-container pad020 app-wrapper') {
-      div:id('notify-box'),class('bl-ui-notify-info-001 bmar20') {
-        span:id('notify-text') {
-          `Initializing jAscoos modules...`
-        }
-      }
-      section:class('bl-grid bl-grid-3 bmar20') {
-        div:class('bl-card stat-card') {
-          h3:class('bl-h-heading-h5 bl-c-primary bmar10') {
-            `PHP Backend (5.6 - 8.6)`
-          }
-          p:class('bmar5') {
-            `PHP Version: `
-            strong:id('php-ver') {
-              `...`
-            }
-          }
-          p:class('bmar5') {
-            `OS / Server: `
-            strong:id('php-os') {
-              `...`
-            }
-          }
-          p:class('bmar5') {
-            `Memory Usage: `
-            strong:id('php-mem') {
-              `...`
-            }
-          }
-          p:class('fs-12 bl-c-muted') {
-            `Last Sync: `
-            span:id('php-time') {
-              `-`
-            }
-          }
-        }
-        div:class('bl-card stat-card') {
-          h3:class('bl-h-heading-h5 bl-c-success bmar10') {
-            `Client Device (JaDevice class - jAscoos)`
-          }
-          p:class('bmar5') {
-            `Platform: `
-            strong:id('dev-platform') {
-              `...`
-            }
-          }
-          p:class('bmar5') {
-            `Language: `
-            strong:id('dev-lang') {
-              `...`
-            }
-          }
-          p:class('bmar5') {
-            `Touch Support: `
-            strong:id('dev-touch') {
-              `...`
-            }
-          }
-          p:class('fs-12 bl-c-muted') {
-            `Screen: `
-            span:id('dev-screen') {
-              `-`
-            }
-          }
-        }
-        div:class('bl-card stat-card') {
-          h3:class('bl-h-heading-h5 bl-c-purple bmar10') {
-            `Network & Perf (jAscoos)`
-          }
-          p:class('bmar5') {
-            `Status: `
-            strong:id('net-status') {
-              `...`
-            }
-          }
-          p:class('bmar5') {
-            `Connection Type: `
-            strong:id('net-type') {
-              `...`
-            }
-          }
-          p:class('bmar5') {
-            `Downlink: `
-            strong:id('net-downlink') {
-              `...`
-            }
-          }
-          p:class('fs-12 bl-c-muted') {
-            `Render Time: `
-            span:id('perf-time') {
-              `-`
-            }
-          }
-        }
-      }
-      section:class('bl-card') {
-        div:class('bl-flex bl-flex-space-between bmar15') {
-          h4:class('bl-h-heading-h5 mar-no') {
-            `Active Task Notes`
-          }
-          div:class('toolbar-actions') {
-            button:id('btn-open-modal'),class('bl-btn bl-btn-primary bl-btn-sm') {
-              `+ Add Note`
-            }
-            button:id('btn-refresh'),class('bl-btn bl-btn-secondary bl-btn-sm') {
-              `Refresh`
-            }
-            button:id('btn-clear-all'),class('bl-btn bl-btn-red bl-btn-sm') {
-              `Clear All`
-            }
-          }
-        }
-        table:class('bl-table') {
-          thead {
-            tr {
-              th {
-                `ID`
-              }
-              th {
-                `Task Note & Comments`
-              }
-              th {
-                `Status`
-              }
-              th {
-                `Progress & Actions`
-              }
-            }
-          }
-          tbody:id('tasks-tbody') {
-            tr {
-              td:colspan('4'),class('bl-text-center') {
-                `Loading task notes...`
-              }
-            }
-          }
-        }
-      }
-    }
 
-    div:id('modal-overlay'),class('bl-modal-overlay')
-    div:id('note-modal'),class('bl-modal') {
-      div:class('bl-modal-header') {
-        span {
-          `Add New Task Note`
-        }
-        button:type('button'),id('btn-close-modal'),class('bl-modal-close') {
-          `×`
-        }
-      }
-      form:id('task-form') {
-        div:class('bl-modal-body') {
-          div:class('form-group') {
-            label:class('form-label') {
-              `Title *`
-            }
-            input:type('text'),name('title'),placeholder('e.g. Deploy ASCOOS update...'),required(''),class('form-input')
-          }
-          div:class('form-group') {
-            label:class('form-label') {
-              `Comments / Details`
-            }
-            textarea:name('comment'),rows('3'),placeholder('Add detailed notes, links, or observations...'),class('form-input')
-          }
-          div:class('bl-grid bl-grid-2') {
-            div:class('form-group') {
-              label:class('form-label') {
-                `Status`
-              }
-              select:name('status'),class('form-input') {
-                option:value('Active') {
-                  `Active`
-                }
-                option:value('Pending') {
-                  `Pending`
-                }
-                option:value('Completed') {
-                  `Completed`
-                }
-              }
-            }
-            div:class('form-group') {
-              label:class('form-label') {
-                `Progress (%)`
-              }
-              input:type('number'),name('progress'),value('50'),min('0'),max('100'),class('form-input')
-            }
-          }
-        }
-        div:class('bl-modal-footer') {
-          button:type('button'),id('btn-cancel-modal'),class('btn-secondary') {
-            `Cancel`
-          }
-          button:type('submit'),class('btn-primary') {
-            `Save Note`
-          }
-        }
-      }
-    }
-</jml>
+    <header class="bl-h-header-basic-1">
+        <div class="logo">ASCOOS Task Notes</div>
+        <nav>
+            <a href="https://jml.ascoos.com" target="_blank">JML</a>
+            <a href="https://bootlib.ascoos.com" target="_blank">BootLib</a>
+            <a href="https://ja.ascoos.com" target="_blank">jAscoos</a>
+            <button id="btn-copy-report" class="bl-btn bl-btn-info bl-btn-sm">Copy Notes JSON</button>
+        </nav>
+    </header>
 
-<script src="assets/js/app.js"></script>
+    <main class="bl-container pad020 app-wrapper">
+        <div id="notify-box" class="bl-ui-notify-info-001 bmar20">
+            <span id="notify-text">Initializing jAscoos modules...</span>
+        </div>
+
+        <section class="bl-grid bl-grid-3 bmar20">
+            <div class="bl-card stat-card">
+                <h3 class="bl-h-heading-h5 bl-c-primary bmar10">PHP Backend (5.6 - 8.6)</h3>
+                <p class="bmar5">PHP Version: <strong id="php-ver">...</strong></p>
+                <p class="bmar5">OS / Server: <strong id="php-os">...</strong></p>
+                <p class="bmar5">Memory Usage: <strong id="php-mem">...</strong></p>
+                <p class="fs-12 bl-c-muted">Last Sync: <span id="php-time">-</span></p>
+            </div>
+
+            <div class="bl-card stat-card">
+                <h3 class="bl-h-heading-h5 bl-c-success bmar10">Client Device (JaDevice class - jAscoos)</h3>
+                <p class="bmar5">Platform: <strong id="dev-platform">...</strong></p>
+                <p class="bmar5">Language: <strong id="dev-lang">...</strong></p>
+                <p class="bmar5">Touch Support: <strong id="dev-touch">...</strong></p>
+                <p class="fs-12 bl-c-muted">Screen: <span id="dev-screen">-</span></p>
+            </div>
+
+            <div class="bl-card stat-card">
+                <h3 class="bl-h-heading-h5 bl-c-purple bmar10">Network &amp; Perf (jAscoos)</h3>
+                <p class="bmar5">Status: <strong id="net-status">...</strong></p>
+                <p class="bmar5">Connection Type: <strong id="net-type">...</strong></p>
+                <p class="bmar5">Downlink: <strong id="net-downlink">...</strong></p>
+                <p class="fs-12 bl-c-muted">Render Time: <span id="perf-time">-</span></p>
+            </div>
+        </section>
+
+        <section class="bl-card">
+            <div class="bl-flex bl-flex-space-between bmar15">
+                <h4 class="bl-h-heading-h5 mar-no">Active Task Notes</h4>
+                <div class="toolbar-actions">
+                    <button id="btn-open-modal" class="bl-btn bl-btn-primary bl-btn-sm">+ Add Note</button>
+                    <button id="btn-refresh" class="bl-btn bl-btn-secondary bl-btn-sm">Refresh</button>
+                    <button id="btn-clear-all" class="bl-btn bl-btn-red bl-btn-sm">Clear All</button>
+                </div>
+            </div>
+
+            <table class="bl-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Task Note &amp; Comments</th>
+                        <th>Status</th>
+                        <th>Progress &amp; Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tasks-tbody">
+                    <tr>
+                        <td colspan="4" class="bl-text-center">Loading task notes...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <div id="modal-overlay" class="bl-modal-overlay"></div>
+    <div id="note-modal" class="bl-modal">
+        <div class="bl-modal-header">
+            <span>Add New Task Note</span>
+            <button type="button" id="btn-close-modal" class="bl-modal-close">&times;</button>
+        </div>
+        <form id="task-form">
+            <div class="bl-modal-body">
+                <div class="form-group">
+                    <label class="form-label">Title *</label>
+                    <input type="text" name="title" placeholder="e.g. Deploy ASCOOS update..." required class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Comments / Details</label>
+                    <textarea name="comment" rows="3" placeholder="Add detailed notes, links, or observations..." class="form-input"></textarea>
+                </div>
+                <div class="bl-grid bl-grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select name="status" class="form-input">
+                            <option value="Active">Active</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Progress (%)</label>
+                        <input type="number" name="progress" value="50" min="0" max="100" class="form-input">
+                    </div>
+                </div>
+            </div>
+            <div class="bl-modal-footer">
+                <button type="button" id="btn-cancel-modal" class="btn-secondary">Cancel</button>
+                <button type="submit" class="btn-primary">Save Note</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="assets/js/app.js"></script>
 </body>
 </html>
